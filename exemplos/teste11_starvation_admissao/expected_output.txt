@@ -1,0 +1,664 @@
+dispatcher =>
+    PID: 1
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 1 =>
+P1 STARTED
+P1 instruction 1
+dispatcher =>
+    PID: 2
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 2 =>
+P2 STARTED
+P2 instruction 1
+dispatcher =>
+    PID: 3
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 3 =>
+P3 STARTED
+P3 instruction 1
+dispatcher =>
+    PID: 4
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 4 =>
+P4 STARTED
+P4 instruction 1
+dispatcher =>
+    PID: 5
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 5 =>
+P5 STARTED
+P5 instruction 1
+dispatcher =>
+    PID: 6
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 6 =>
+P6 STARTED
+P6 instruction 1
+dispatcher =>
+    PID: 7
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 7 =>
+P7 STARTED
+P7 instruction 1
+dispatcher =>
+    PID: 8
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 8 =>
+P8 STARTED
+P8 instruction 1
+dispatcher =>
+    PID: 9
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 9 =>
+P9 STARTED
+P9 instruction 1
+dispatcher =>
+    PID: 10
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 10 =>
+P10 STARTED
+P10 instruction 1
+dispatcher =>
+    PID: 11
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 11 =>
+P11 STARTED
+P11 instruction 1
+
+process 1 =>
+P1 instruction 2
+dispatcher =>
+    PID: 12
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 12 =>
+P12 STARTED
+P12 instruction 1
+
+process 2 =>
+P2 instruction 2
+
+process 3 =>
+P3 instruction 2
+
+process 4 =>
+P4 instruction 2
+
+process 5 =>
+P5 instruction 2
+
+process 6 =>
+P6 instruction 2
+
+process 7 =>
+P7 instruction 2
+
+process 8 =>
+P8 instruction 2
+
+process 9 =>
+P9 instruction 2
+
+process 10 =>
+P10 instruction 2
+
+process 11 =>
+P11 instruction 2
+
+process 1 =>
+P1 instruction 3
+P1 return SIGINT
+
+process 12 =>
+P12 instruction 2
+
+process 2 =>
+P2 instruction 3
+P2 return SIGINT
+
+dispatcher =>
+    PID: 13
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 13 =>
+P13 STARTED
+P13 instruction 1
+
+process 3 =>
+P3 instruction 3
+P3 return SIGINT
+
+process 4 =>
+P4 instruction 3
+P4 return SIGINT
+
+dispatcher =>
+    PID: 14
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 14 =>
+P14 STARTED
+P14 instruction 1
+
+process 5 =>
+P5 instruction 3
+P5 return SIGINT
+
+process 6 =>
+P6 instruction 3
+P6 return SIGINT
+
+dispatcher =>
+    PID: 15
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 15 =>
+P15 STARTED
+P15 instruction 1
+
+process 7 =>
+P7 instruction 3
+P7 return SIGINT
+
+dispatcher =>
+    PID: 16
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 16 =>
+P16 STARTED
+P16 instruction 1
+
+process 8 =>
+P8 instruction 3
+P8 return SIGINT
+
+process 9 =>
+P9 instruction 3
+P9 return SIGINT
+
+dispatcher =>
+    PID: 17
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 17 =>
+P17 STARTED
+P17 instruction 1
+
+process 10 =>
+P10 instruction 3
+P10 return SIGINT
+
+dispatcher =>
+    PID: 18
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 18 =>
+P18 STARTED
+P18 instruction 1
+
+process 11 =>
+P11 instruction 3
+P11 return SIGINT
+
+dispatcher =>
+    PID: 19
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 19 =>
+P19 STARTED
+P19 instruction 1
+
+process 12 =>
+P12 instruction 3
+P12 return SIGINT
+
+dispatcher =>
+    PID: 20
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 20 =>
+P20 STARTED
+P20 instruction 1
+
+process 13 =>
+P13 instruction 2
+dispatcher =>
+    PID: 21
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 21 =>
+P21 STARTED
+P21 instruction 1
+dispatcher =>
+    PID: 22
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 22 =>
+P22 STARTED
+P22 instruction 1
+
+process 14 =>
+P14 instruction 2
+dispatcher =>
+    PID: 23
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 23 =>
+P23 STARTED
+P23 instruction 1
+
+process 15 =>
+P15 instruction 2
+dispatcher =>
+    PID: 24
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 24 =>
+P24 STARTED
+P24 instruction 1
+
+process 16 =>
+P16 instruction 2
+
+process 17 =>
+P17 instruction 2
+
+process 18 =>
+P18 instruction 2
+
+process 19 =>
+P19 instruction 2
+
+process 20 =>
+P20 instruction 2
+
+process 13 =>
+P13 instruction 3
+P13 return SIGINT
+
+process 21 =>
+P21 instruction 2
+
+process 22 =>
+P22 instruction 2
+dispatcher =>
+    PID: 25
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 25 =>
+P25 STARTED
+P25 instruction 1
+
+process 14 =>
+P14 instruction 3
+P14 return SIGINT
+
+process 23 =>
+P23 instruction 2
+
+process 15 =>
+P15 instruction 3
+P15 return SIGINT
+
+process 24 =>
+P24 instruction 2
+dispatcher =>
+    PID: 26
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 26 =>
+P26 STARTED
+P26 instruction 1
+
+process 16 =>
+P16 instruction 3
+P16 return SIGINT
+
+process 17 =>
+P17 instruction 3
+P17 return SIGINT
+
+dispatcher =>
+    PID: 27
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 27 =>
+P27 STARTED
+P27 instruction 1
+
+process 18 =>
+P18 instruction 3
+P18 return SIGINT
+
+process 19 =>
+P19 instruction 3
+P19 return SIGINT
+
+process 20 =>
+P20 instruction 3
+P20 return SIGINT
+
+dispatcher =>
+    PID: 28
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 28 =>
+P28 STARTED
+P28 instruction 1
+dispatcher =>
+    PID: 29
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 29 =>
+P29 STARTED
+P29 instruction 1
+
+process 21 =>
+P21 instruction 3
+P21 return SIGINT
+
+process 22 =>
+P22 instruction 3
+P22 return SIGINT
+
+dispatcher =>
+    PID: 30
+    frames: 1
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 30 =>
+P30 STARTED
+P30 instruction 1
+
+process 25 =>
+P25 instruction 2
+
+process 23 =>
+P23 instruction 3
+P23 return SIGINT
+
+process 24 =>
+P24 instruction 3
+P24 return SIGINT
+
+process 26 =>
+P26 instruction 2
+
+process 27 =>
+P27 instruction 2
+
+process 28 =>
+P28 instruction 2
+
+process 29 =>
+P29 instruction 2
+
+process 30 =>
+P30 instruction 2
+
+process 25 =>
+P25 instruction 3
+P25 return SIGINT
+
+process 26 =>
+P26 instruction 3
+P26 return SIGINT
+
+process 27 =>
+P27 instruction 3
+P27 return SIGINT
+
+process 28 =>
+P28 instruction 3
+P28 return SIGINT
+
+process 29 =>
+P29 instruction 3
+P29 return SIGINT
+
+process 30 =>
+P30 instruction 3
+P30 return SIGINT
+
+dispatcher =>
+    PID: 0
+    frames: 12
+    priority: 1
+    time: 2
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 0 =>
+P0 STARTED
+P0 instruction 1
+P0 instruction 2
+P0 return SIGINT
+
+Sistema de arquivos =>
+Mapa de ocupação do disco:
+| 0 | 0 |
+
+Número de Faltas de Páginas por processo:
+P0 = 1 faltas de páginas
+P1 = 1 faltas de páginas
+P2 = 1 faltas de páginas
+P3 = 1 faltas de páginas
+P4 = 1 faltas de páginas
+P5 = 1 faltas de páginas
+P6 = 1 faltas de páginas
+P7 = 1 faltas de páginas
+P8 = 1 faltas de páginas
+P9 = 1 faltas de páginas
+P10 = 1 faltas de páginas
+P11 = 1 faltas de páginas
+P12 = 1 faltas de páginas
+P13 = 1 faltas de páginas
+P14 = 1 faltas de páginas
+P15 = 1 faltas de páginas
+P16 = 1 faltas de páginas
+P17 = 1 faltas de páginas
+P18 = 1 faltas de páginas
+P19 = 1 faltas de páginas
+P20 = 1 faltas de páginas
+P21 = 1 faltas de páginas
+P22 = 1 faltas de páginas
+P23 = 1 faltas de páginas
+P24 = 1 faltas de páginas
+P25 = 1 faltas de páginas
+P26 = 1 faltas de páginas
+P27 = 1 faltas de páginas
+P28 = 1 faltas de páginas
+P29 = 1 faltas de páginas
+P30 = 1 faltas de páginas

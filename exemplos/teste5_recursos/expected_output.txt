@@ -1,0 +1,104 @@
+dispatcher => processo 2 rejeitado: pede mais dispositivos de E/S do que o sistema possui
+
+dispatcher =>
+    PID: 0
+    frames: 2
+    priority: 1
+    time: 3
+    printers: 0
+    scanners: 1
+    modems: 0
+    drives: 0
+
+process 0 =>
+P0 STARTED
+P0 instruction 1
+dispatcher => aviso: processo 5 é de tempo real; pedidos de E/S ignorados
+
+dispatcher =>
+    PID: 5
+    frames: 2
+    priority: 0
+    time: 2
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 5 =>
+P5 STARTED
+P5 instruction 1
+P5 instruction 2
+P5 return SIGINT
+
+dispatcher =>
+    PID: 3
+    frames: 2
+    priority: 2
+    time: 3
+    printers: 2
+    scanners: 0
+    modems: 1
+    drives: 2
+
+process 3 =>
+P3 STARTED
+P3 instruction 1
+
+process 0 =>
+P0 instruction 2
+
+process 3 =>
+P3 instruction 2
+
+process 0 =>
+P0 instruction 3
+P0 return SIGINT
+
+dispatcher =>
+    PID: 1
+    frames: 2
+    priority: 1
+    time: 2
+    printers: 0
+    scanners: 1
+    modems: 0
+    drives: 0
+
+process 1 =>
+P1 STARTED
+P1 instruction 1
+P1 instruction 2
+P1 return SIGINT
+
+process 3 =>
+P3 instruction 3
+P3 return SIGINT
+
+dispatcher =>
+    PID: 4
+    frames: 2
+    priority: 3
+    time: 2
+    printers: 1
+    scanners: 0
+    modems: 1
+    drives: 0
+
+process 4 =>
+P4 STARTED
+P4 instruction 1
+P4 instruction 2
+P4 return SIGINT
+
+Sistema de arquivos =>
+Mapa de ocupação do disco:
+| 0 | 0 | 0 | 0 | 0 | 0 |
+
+Número de Faltas de Páginas por processo:
+P0 = 2 faltas de páginas
+P1 = 1 faltas de páginas
+P2 = não executado (rejeitado)
+P3 = 1 faltas de páginas
+P4 = 0 faltas de páginas
+P5 = 1 faltas de páginas

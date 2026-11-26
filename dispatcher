@@ -1,0 +1,3 @@
+#!/bin/sh
+# Atalho para rodar como no enunciado: ./dispatcher processes.txt files.txt string.txt
+exec python3 "$(dirname "$0")/despachante.py" "$@"
