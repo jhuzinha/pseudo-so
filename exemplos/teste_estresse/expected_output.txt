@@ -194,46 +194,6 @@ P25 return SIGINT
 dispatcher => aviso: processo 27 é de tempo real; pedidos de E/S ignorados
 
 dispatcher =>
-    PID: 42
-    frames: 4
-    priority: 0
-    time: 7
-    printers: 0
-    scanners: 0
-    modems: 0
-    drives: 0
-
-process 42 =>
-P42 STARTED
-P42 instruction 1
-dispatcher => aviso: processo 21 é de tempo real; pedidos de E/S ignorados
-
-P42 instruction 2
-P42 instruction 3
-P42 instruction 4
-dispatcher => aviso: processo 46 é de tempo real; pedidos de E/S ignorados
-
-P42 instruction 5
-P42 instruction 6
-P42 instruction 7
-P42 return SIGINT
-
-dispatcher =>
-    PID: 27
-    frames: 2
-    priority: 0
-    time: 1
-    printers: 0
-    scanners: 0
-    modems: 0
-    drives: 0
-
-process 27 =>
-P27 STARTED
-P27 instruction 1
-P27 return SIGINT
-
-dispatcher =>
     PID: 33
     frames: 6
     priority: 0
@@ -246,9 +206,13 @@ dispatcher =>
 process 33 =>
 P33 STARTED
 P33 instruction 1
+dispatcher => aviso: processo 21 é de tempo real; pedidos de E/S ignorados
+
 P33 instruction 2
 P33 instruction 3
 P33 instruction 4
+dispatcher => aviso: processo 46 é de tempo real; pedidos de E/S ignorados
+
 P33 instruction 5
 P33 instruction 6
 P33 instruction 7
@@ -273,6 +237,27 @@ P38 instruction 3
 P38 return SIGINT
 
 dispatcher =>
+    PID: 42
+    frames: 4
+    priority: 0
+    time: 7
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 42 =>
+P42 STARTED
+P42 instruction 1
+P42 instruction 2
+P42 instruction 3
+P42 instruction 4
+P42 instruction 5
+P42 instruction 6
+P42 instruction 7
+P42 return SIGINT
+
+dispatcher =>
     PID: 7
     frames: 5
     priority: 0
@@ -289,6 +274,21 @@ P7 instruction 2
 P7 instruction 3
 P7 instruction 4
 P7 return SIGINT
+
+dispatcher =>
+    PID: 27
+    frames: 2
+    priority: 0
+    time: 1
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 27 =>
+P27 STARTED
+P27 instruction 1
+P27 return SIGINT
 
 dispatcher =>
     PID: 21
@@ -361,210 +361,15 @@ process 31 =>
 P31 instruction 4
 P31 return SIGINT
 
-dispatcher =>
-    PID: 36
-    frames: 5
-    priority: 2
-    time: 5
-    printers: 0
-    scanners: 1
-    modems: 0
-    drives: 0
-
-process 36 =>
-P36 STARTED
-P36 instruction 1
-
 process 40 =>
 P40 instruction 5
 
 process 14 =>
 P14 instruction 3
-dispatcher =>
-    PID: 59
-    frames: 3
-    priority: 3
-    time: 2
-    printers: 0
-    scanners: 0
-    modems: 0
-    drives: 0
-
-process 59 =>
-P59 STARTED
-P59 instruction 1
-
-process 36 =>
-P36 instruction 2
 
 process 40 =>
 P40 instruction 6
 P40 return SIGINT
-
-process 14 =>
-P14 instruction 4
-
-process 59 =>
-P59 instruction 2
-P59 return SIGINT
-
-process 36 =>
-P36 instruction 3
-dispatcher =>
-    PID: 12
-    frames: 1
-    priority: 4
-    time: 2
-    printers: 0
-    scanners: 0
-    modems: 1
-    drives: 0
-
-process 12 =>
-P12 STARTED
-P12 instruction 1
-
-process 14 =>
-P14 instruction 5
-dispatcher =>
-    PID: 41
-    frames: 4
-    priority: 4
-    time: 3
-    printers: 0
-    scanners: 0
-    modems: 0
-    drives: 0
-
-process 41 =>
-P41 STARTED
-P41 instruction 1
-
-process 36 =>
-P36 instruction 4
-
-process 12 =>
-P12 instruction 2
-P12 return SIGINT
-
-dispatcher =>
-    PID: 53
-    frames: 1
-    priority: 2
-    time: 1
-    printers: 0
-    scanners: 0
-    modems: 1
-    drives: 0
-
-process 53 =>
-P53 STARTED
-P53 instruction 1
-P53 return SIGINT
-
-process 14 =>
-P14 instruction 6
-P14 return SIGINT
-
-process 41 =>
-P41 instruction 2
-
-process 36 =>
-P36 instruction 5
-P36 return SIGINT
-
-dispatcher =>
-    PID: 3
-    frames: 2
-    priority: 2
-    time: 6
-    printers: 0
-    scanners: 0
-    modems: 0
-    drives: 1
-
-process 3 =>
-P3 STARTED
-P3 instruction 1
-dispatcher =>
-    PID: 55
-    frames: 3
-    priority: 4
-    time: 4
-    printers: 2
-    scanners: 0
-    modems: 1
-    drives: 0
-
-process 55 =>
-P55 STARTED
-P55 instruction 1
-
-process 41 =>
-P41 instruction 3
-P41 return SIGINT
-
-dispatcher =>
-    PID: 37
-    frames: 1
-    priority: 4
-    time: 5
-    printers: 0
-    scanners: 1
-    modems: 0
-    drives: 1
-
-process 37 =>
-P37 STARTED
-P37 instruction 1
-
-process 3 =>
-P3 instruction 2
-
-process 55 =>
-P55 instruction 2
-
-process 37 =>
-P37 instruction 2
-
-process 3 =>
-P3 instruction 3
-
-process 55 =>
-P55 instruction 3
-
-process 37 =>
-P37 instruction 3
-
-process 3 =>
-P3 instruction 4
-
-process 55 =>
-P55 instruction 4
-P55 return SIGINT
-
-process 37 =>
-P37 instruction 4
-
-process 3 =>
-P3 instruction 5
-dispatcher =>
-    PID: 43
-    frames: 4
-    priority: 4
-    time: 4
-    printers: 2
-    scanners: 0
-    modems: 0
-    drives: 0
-
-process 43 =>
-P43 STARTED
-P43 instruction 1
-
-process 37 =>
-P37 instruction 5
-P37 return SIGINT
 
 dispatcher =>
     PID: 1
@@ -582,33 +387,43 @@ P1 instruction 1
 P1 instruction 2
 P1 return SIGINT
 
-process 3 =>
-P3 instruction 6
-P3 return SIGINT
+process 14 =>
+P14 instruction 4
+P14 instruction 5
+P14 instruction 6
+P14 return SIGINT
 
-process 43 =>
-P43 instruction 2
 dispatcher =>
-    PID: 20
-    frames: 2
-    priority: 4
-    time: 8
+    PID: 22
+    frames: 9
+    priority: 3
+    time: 2
     printers: 0
     scanners: 0
+    modems: 1
+    drives: 2
+
+process 22 =>
+P22 STARTED
+P22 instruction 1
+P22 instruction 2
+P22 return SIGINT
+
+dispatcher =>
+    PID: 43
+    frames: 4
+    priority: 4
+    time: 4
+    printers: 2
+    scanners: 0
     modems: 0
-    drives: 1
-
-process 20 =>
-P20 STARTED
-P20 instruction 1
+    drives: 0
 
 process 43 =>
+P43 STARTED
+P43 instruction 1
+P43 instruction 2
 P43 instruction 3
-
-process 20 =>
-P20 instruction 2
-
-process 43 =>
 P43 instruction 4
 P43 return SIGINT
 
@@ -641,74 +456,14 @@ process 30 =>
 P30 STARTED
 P30 instruction 1
 P30 instruction 2
-
-process 20 =>
-P20 instruction 3
-
-process 30 =>
 P30 instruction 3
-
-process 20 =>
-P20 instruction 4
-
-process 30 =>
 P30 instruction 4
-
-process 20 =>
-P20 instruction 5
-
-process 30 =>
 P30 instruction 5
-
-process 20 =>
-P20 instruction 6
-
-process 30 =>
 P30 instruction 6
-
-process 20 =>
-P20 instruction 7
-
-process 30 =>
 P30 instruction 7
-
-process 20 =>
-P20 instruction 8
-P20 return SIGINT
-
-process 30 =>
 P30 instruction 8
 P30 return SIGINT
 
-dispatcher =>
-    PID: 22
-    frames: 9
-    priority: 3
-    time: 2
-    printers: 0
-    scanners: 0
-    modems: 1
-    drives: 2
-
-process 22 =>
-P22 STARTED
-P22 instruction 1
-P22 instruction 2
-P22 return SIGINT
-
-dispatcher =>
-    PID: 47
-    frames: 1
-    priority: 2
-    time: 5
-    printers: 2
-    scanners: 0
-    modems: 1
-    drives: 0
-
-process 47 =>
-P47 STARTED
-P47 instruction 1
 dispatcher =>
     PID: 48
     frames: 11
@@ -722,30 +477,9 @@ dispatcher =>
 process 48 =>
 P48 STARTED
 P48 instruction 1
-
-process 47 =>
-P47 instruction 2
-
-process 48 =>
 P48 instruction 2
-
-process 47 =>
-P47 instruction 3
-
-process 48 =>
 P48 instruction 3
-
-process 47 =>
-P47 instruction 4
-
-process 48 =>
 P48 instruction 4
-
-process 47 =>
-P47 instruction 5
-P47 return SIGINT
-
-process 48 =>
 P48 instruction 5
 P48 instruction 6
 P48 return SIGINT
@@ -764,47 +498,58 @@ process 6 =>
 P6 STARTED
 P6 instruction 1
 dispatcher =>
-    PID: 29
-    frames: 4
-    priority: 4
-    time: 3
-    printers: 1
-    scanners: 0
+    PID: 36
+    frames: 5
+    priority: 2
+    time: 5
+    printers: 0
+    scanners: 1
     modems: 0
     drives: 0
 
-process 29 =>
-P29 STARTED
-P29 instruction 1
+process 36 =>
+P36 STARTED
+P36 instruction 1
 
 process 6 =>
 P6 instruction 2
 P6 return SIGINT
 
-process 29 =>
-P29 instruction 2
+process 36 =>
+P36 instruction 2
 dispatcher =>
-    PID: 56
-    frames: 8
+    PID: 55
+    frames: 3
     priority: 4
-    time: 3
-    printers: 1
+    time: 4
+    printers: 2
     scanners: 0
     modems: 1
-    drives: 2
+    drives: 0
 
-process 56 =>
-P56 STARTED
-P56 instruction 1
+process 55 =>
+P55 STARTED
+P55 instruction 1
 
-process 29 =>
-P29 instruction 3
-P29 return SIGINT
+process 36 =>
+P36 instruction 3
 
-process 56 =>
-P56 instruction 2
-P56 instruction 3
-P56 return SIGINT
+process 55 =>
+P55 instruction 2
+
+process 36 =>
+P36 instruction 4
+
+process 55 =>
+P55 instruction 3
+
+process 36 =>
+P36 instruction 5
+P36 return SIGINT
+
+process 55 =>
+P55 instruction 4
+P55 return SIGINT
 
 dispatcher =>
     PID: 39
@@ -824,20 +569,48 @@ P39 instruction 3
 P39 return SIGINT
 
 dispatcher =>
-    PID: 17
-    frames: 4
-    priority: 2
-    time: 1
-    printers: 0
+    PID: 56
+    frames: 8
+    priority: 4
+    time: 3
+    printers: 1
     scanners: 0
     modems: 1
     drives: 2
 
-process 17 =>
-P17 STARTED
-P17 instruction 1
-P17 return SIGINT
+process 56 =>
+P56 STARTED
+P56 instruction 1
+P56 instruction 2
+P56 instruction 3
+P56 return SIGINT
 
+dispatcher =>
+    PID: 3
+    frames: 2
+    priority: 2
+    time: 6
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 1
+
+process 3 =>
+P3 STARTED
+P3 instruction 1
+dispatcher =>
+    PID: 12
+    frames: 1
+    priority: 4
+    time: 2
+    printers: 0
+    scanners: 0
+    modems: 1
+    drives: 0
+
+process 12 =>
+P12 STARTED
+P12 instruction 1
 dispatcher =>
     PID: 23
     frames: 8
@@ -851,8 +624,27 @@ dispatcher =>
 process 23 =>
 P23 STARTED
 P23 instruction 1
+
+process 3 =>
+P3 instruction 2
+
+process 12 =>
+P12 instruction 2
+P12 return SIGINT
+
+process 23 =>
 P23 instruction 2
+
+process 3 =>
+P3 instruction 3
+
+process 23 =>
 P23 instruction 3
+
+process 3 =>
+P3 instruction 4
+
+process 23 =>
 P23 instruction 4
 P23 return SIGINT
 
@@ -870,23 +662,18 @@ process 52 =>
 P52 STARTED
 P52 instruction 1
 P52 instruction 2
-dispatcher =>
-    PID: 45
-    frames: 2
-    priority: 3
-    time: 1
-    printers: 1
-    scanners: 0
-    modems: 1
-    drives: 1
 
-process 45 =>
-P45 STARTED
-P45 instruction 1
-P45 return SIGINT
+process 3 =>
+P3 instruction 5
 
 process 52 =>
 P52 instruction 3
+
+process 3 =>
+P3 instruction 6
+P3 return SIGINT
+
+process 52 =>
 P52 instruction 4
 P52 instruction 5
 P52 return SIGINT
@@ -911,6 +698,21 @@ P50 instruction 5
 P50 instruction 6
 P50 instruction 7
 P50 return SIGINT
+
+dispatcher =>
+    PID: 53
+    frames: 1
+    priority: 2
+    time: 1
+    printers: 0
+    scanners: 0
+    modems: 1
+    drives: 0
+
+process 53 =>
+P53 STARTED
+P53 instruction 1
+P53 return SIGINT
 
 dispatcher =>
     PID: 8
@@ -972,63 +774,22 @@ P44 return SIGINT
 
 process 8 =>
 P8 instruction 7
-dispatcher =>
-    PID: 32
-    frames: 4
-    priority: 3
-    time: 5
-    printers: 1
-    scanners: 0
-    modems: 0
-    drives: 2
-
-process 32 =>
-P32 STARTED
-P32 instruction 1
-
-process 8 =>
 P8 instruction 8
 P8 return SIGINT
 
-process 32 =>
-P32 instruction 2
 dispatcher =>
-    PID: 24
-    frames: 8
+    PID: 37
+    frames: 1
     priority: 4
-    time: 7
+    time: 5
     printers: 0
     scanners: 1
-    modems: 1
-    drives: 0
+    modems: 0
+    drives: 1
 
-process 24 =>
-P24 STARTED
-P24 instruction 1
-
-process 32 =>
-P32 instruction 3
-
-process 24 =>
-P24 instruction 2
-
-process 32 =>
-P32 instruction 4
-
-process 24 =>
-P24 instruction 3
-
-process 32 =>
-P32 instruction 5
-P32 return SIGINT
-
-process 24 =>
-P24 instruction 4
-P24 instruction 5
-P24 instruction 6
-P24 instruction 7
-P24 return SIGINT
-
+process 37 =>
+P37 STARTED
+P37 instruction 1
 dispatcher =>
     PID: 58
     frames: 5
@@ -1042,10 +803,44 @@ dispatcher =>
 process 58 =>
 P58 STARTED
 P58 instruction 1
+
+process 37 =>
+P37 instruction 2
+
+process 58 =>
 P58 instruction 2
+
+process 37 =>
+P37 instruction 3
+
+process 58 =>
 P58 instruction 3
+
+process 37 =>
+P37 instruction 4
+
+process 58 =>
 P58 instruction 4
 P58 return SIGINT
+
+process 37 =>
+P37 instruction 5
+P37 return SIGINT
+
+dispatcher =>
+    PID: 17
+    frames: 4
+    priority: 2
+    time: 1
+    printers: 0
+    scanners: 0
+    modems: 1
+    drives: 2
+
+process 17 =>
+P17 STARTED
+P17 instruction 1
+P17 return SIGINT
 
 dispatcher =>
     PID: 49
@@ -1060,11 +855,112 @@ dispatcher =>
 process 49 =>
 P49 STARTED
 P49 instruction 1
+dispatcher =>
+    PID: 59
+    frames: 3
+    priority: 3
+    time: 2
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 59 =>
+P59 STARTED
+P59 instruction 1
+
+process 49 =>
 P49 instruction 2
+
+process 59 =>
+P59 instruction 2
+P59 return SIGINT
+
+process 49 =>
 P49 instruction 3
 P49 instruction 4
 P49 instruction 5
 P49 return SIGINT
+
+dispatcher =>
+    PID: 24
+    frames: 8
+    priority: 4
+    time: 7
+    printers: 0
+    scanners: 1
+    modems: 1
+    drives: 0
+
+process 24 =>
+P24 STARTED
+P24 instruction 1
+dispatcher =>
+    PID: 41
+    frames: 4
+    priority: 4
+    time: 3
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 41 =>
+P41 STARTED
+P41 instruction 1
+
+process 24 =>
+P24 instruction 2
+
+process 41 =>
+P41 instruction 2
+
+process 24 =>
+P24 instruction 3
+
+process 41 =>
+P41 instruction 3
+P41 return SIGINT
+
+process 24 =>
+P24 instruction 4
+dispatcher =>
+    PID: 20
+    frames: 2
+    priority: 4
+    time: 8
+    printers: 0
+    scanners: 0
+    modems: 0
+    drives: 1
+
+process 20 =>
+P20 STARTED
+P20 instruction 1
+
+process 24 =>
+P24 instruction 5
+
+process 20 =>
+P20 instruction 2
+
+process 24 =>
+P24 instruction 6
+
+process 20 =>
+P20 instruction 3
+
+process 24 =>
+P24 instruction 7
+P24 return SIGINT
+
+process 20 =>
+P20 instruction 4
+P20 instruction 5
+P20 instruction 6
+P20 instruction 7
+P20 instruction 8
+P20 return SIGINT
 
 dispatcher =>
     PID: 28
@@ -1082,6 +978,25 @@ P28 instruction 1
 P28 instruction 2
 P28 instruction 3
 P28 return SIGINT
+
+dispatcher =>
+    PID: 32
+    frames: 4
+    priority: 3
+    time: 5
+    printers: 1
+    scanners: 0
+    modems: 0
+    drives: 2
+
+process 32 =>
+P32 STARTED
+P32 instruction 1
+P32 instruction 2
+P32 instruction 3
+P32 instruction 4
+P32 instruction 5
+P32 return SIGINT
 
 dispatcher =>
     PID: 13
@@ -1155,6 +1070,38 @@ P18 instruction 3
 P18 return SIGINT
 
 dispatcher =>
+    PID: 45
+    frames: 2
+    priority: 3
+    time: 1
+    printers: 1
+    scanners: 0
+    modems: 1
+    drives: 1
+
+process 45 =>
+P45 STARTED
+P45 instruction 1
+P45 return SIGINT
+
+dispatcher =>
+    PID: 29
+    frames: 4
+    priority: 4
+    time: 3
+    printers: 1
+    scanners: 0
+    modems: 0
+    drives: 0
+
+process 29 =>
+P29 STARTED
+P29 instruction 1
+P29 instruction 2
+P29 instruction 3
+P29 return SIGINT
+
+dispatcher =>
     PID: 57
     frames: 12
     priority: 4
@@ -1188,6 +1135,25 @@ P10 instruction 2
 P10 instruction 3
 P10 instruction 4
 P10 return SIGINT
+
+dispatcher =>
+    PID: 47
+    frames: 1
+    priority: 2
+    time: 5
+    printers: 2
+    scanners: 0
+    modems: 1
+    drives: 0
+
+process 47 =>
+P47 STARTED
+P47 instruction 1
+P47 instruction 2
+P47 instruction 3
+P47 instruction 4
+P47 instruction 5
+P47 return SIGINT
 
 dispatcher =>
     PID: 51

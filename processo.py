@@ -36,6 +36,7 @@ class Processo:
     proxima_referencia: int = 0
     faltas_pagina: int = 0
     tempo_espera: int = 0
+    admission_wait: int = 0  # ticks esperando na fila global
     ja_despachado: bool = False
     rejeitado: bool = False
 

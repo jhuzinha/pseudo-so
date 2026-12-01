@@ -53,4 +53,4 @@ def main(output_dir):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "teste8_estresse")
+    main(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent / "teste_estresse")

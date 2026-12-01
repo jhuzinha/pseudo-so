@@ -10,7 +10,7 @@ O despachante simula o tempo com um relógio lógico em que cada tick é
   4. cede um quantum ao processo escolhido (thread);
   5. aplica envelhecimento e devolve o processo de usuário preemptado.
 
-Uso: python3 despachante.py processes.txt files.txt string.txt
+Uso: python3 main.py processes.txt files.txt string.txt
 """
 
 import sys
@@ -21,6 +21,19 @@ from execucao import ExecucaoProcesso
 from filas import GerenciadorFilas
 from memoria import GerenciadorMemoria
 from recursos import GerenciadorRecursos
+
+# Ticks na fila global até o processo ganhar reserva na admissão
+# (mesmo valor do aging das filas de usuário).
+ADMISSION_WAIT_LIMIT = 10
+
+
+def _competes_for_same_resources(processo, outro) -> bool:
+    """Dois processos disputam recursos se usam a mesma área de memória
+    (tempo real ou usuário) ou se pedem algum dispositivo de E/S em comum."""
+    if processo.eh_tempo_real() == outro.eh_tempo_real():
+        return True
+    pedido, pedido_outro = processo.pedidos_recursos(), outro.pedidos_recursos()
+    return any(pedido[nome] > 0 and pedido_outro[nome] > 0 for nome in pedido)
 
 
 class Despachante:
@@ -85,12 +98,31 @@ class Despachante:
         return ""
 
     def _admitir_processos(self):
+        """Admite da fila global quem conseguir memória e E/S de uma vez.
+
+        Anti-starvation na admissão: um processo que já esperou
+        ADMISSION_WAIT_LIMIT ticks e ainda não coube passa a ter reserva.
+        Ninguém atrás dele que dispute os mesmos recursos (mesma área de
+        memória ou algum dispositivo em comum) é admitido antes dele, então
+        os recursos liberados vão se acumulando até ele caber. Quem não
+        disputa nada com ele continua entrando normalmente.
+        """
+        reserved = []
         for processo in list(self.filas.fila_global):
+            if any(_competes_for_same_resources(processo, waiting) for waiting in reserved):
+                continue
             if self._alocar_memoria_e_recursos(processo):
-                self.filas.mover_para_pronto(processo)
-                execucao = ExecucaoProcesso(processo, self.memoria)
-                self.execucoes[processo.pid] = execucao
-                execucao.start()
+                self._iniciar_processo(processo)
+            elif processo.admission_wait >= ADMISSION_WAIT_LIMIT:
+                reserved.append(processo)
+        for processo in self.filas.fila_global:
+            processo.admission_wait += 1
+
+    def _iniciar_processo(self, processo):
+        self.filas.mover_para_pronto(processo)
+        execucao = ExecucaoProcesso(processo, self.memoria)
+        self.execucoes[processo.pid] = execucao
+        execucao.start()
 
     def _alocar_memoria_e_recursos(self, processo) -> bool:
         tempo_real = processo.eh_tempo_real()
@@ -193,13 +225,13 @@ class Despachante:
 
 def main(argumentos) -> int:
     if len(argumentos) != 4:
-        print("Uso: python3 despachante.py processes.txt files.txt string.txt",
+        print("Uso: python3 main.py processes.txt files.txt string.txt",
               file=sys.stderr)
         return 1
     try:
         processos = ler_processos(argumentos[1])
         total_blocos, segmentos, operacoes = ler_sistema_arquivos(argumentos[2])
-        ler_strings_referencia(argumentos[3], processos)
+        missing_pids = ler_strings_referencia(argumentos[3], processos)
         sistema = SistemaArquivos(total_blocos)
         for nome, inicio, tamanho in segmentos:
             sistema.gravar_existente(nome, inicio, tamanho)
@@ -207,6 +239,9 @@ def main(argumentos) -> int:
         print(f"Erro na entrada: {erro}", file=sys.stderr)
         return 1
 
+    for pid in missing_pids:
+        print(f"dispatcher => aviso: processo {pid} não tem string de referência "
+              f"no {argumentos[3]}; ele executará sem acessar páginas\n")
     despachante = Despachante(processos)
     despachante.executar_processos()
     despachante.executar_operacoes_arquivo(sistema, operacoes)

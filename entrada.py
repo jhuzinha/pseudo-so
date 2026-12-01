@@ -29,12 +29,19 @@ def ler_processos(caminho: str) -> List[Processo]:
     return processos
 
 
-def ler_strings_referencia(caminho: str, processos: List[Processo]):
-    """A linha i contém a string de referência do processo de PID i."""
+def ler_strings_referencia(caminho: str, processos: List[Processo]) -> List[int]:
+    """A linha i contém a string de referência do processo de PID i.
+
+    Retorna os PIDs que ficaram sem string de referência, para que o
+    despachante avise em vez de rodá-los em silêncio com 0 faltas."""
     linhas = _linhas_uteis(caminho)
+    missing_pids = []
     for processo in processos:
         if processo.pid < len(linhas):
             processo.string_referencia = [int(p) for p in _campos(linhas[processo.pid])]
+        else:
+            missing_pids.append(processo.pid)
+    return missing_pids
 
 
 def ler_sistema_arquivos(caminho: str) -> Tuple[int, list, List[OperacaoArquivo]]:

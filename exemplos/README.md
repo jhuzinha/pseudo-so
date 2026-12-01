@@ -12,7 +12,6 @@ Para rodar tudo de uma vez (na raiz do projeto):
 |---|---|
 | `./run_tests.sh` | Roda todas as pastas e grava (sobrescreve) o `expected_output.txt` de cada uma |
 | `./run_tests.sh --check` | Roda de novo e compara com o `expected_output.txt` (mostra PASS/FAIL) |
-| `python3 -m unittest discover -s tests -v` | Testes automáticos de deadlock e starvation (`tests/test_deadlock_starvation.py`) |
 
 > Use `--check` depois de mexer no código. Só rode `./run_tests.sh` sem `--check` quando a mudança na saída for intencional.
 
@@ -55,7 +54,7 @@ Exemplo: `2, 0, 3, 4, 0, 0, 0, 0` → chega no tick 2, tempo real, 3 instruçõe
 - Cada número é uma **página** acessada, na ordem.
 - A **primeira página já começa carregada** (pré-carga) e não conta como falta.
 - As páginas são distribuídas entre as instruções do processo. O total de faltas depende só da ordem das páginas e do número de frames.
-- Atenção: se faltar a linha de um processo, ele roda sem acessar páginas e termina com 0 faltas, **sem aviso**.
+- Se faltar a linha de um processo, o despachante imprime um **aviso** e o processo roda sem acessar páginas (0 faltas).
 
 ### `files.txt` — disco e operações de arquivo
 
@@ -87,34 +86,34 @@ Z, 5, 3
 | Pasta | Objetivo | O que observar na saída |
 |---|---|---|
 | `exemplos/` (raiz) | Exemplo do enunciado | P0 = 7 e P1 = 15 faltas. A operação 5 **cria** E (a linha é `1, 0, E, 2`), diferente do PDF do enunciado |
-| `teste2` | Mistura de prioridades e E/S | P3 pede 20 frames → rejeitado |
-| `teste3_realimentacao_aging` | Realimentação + aging com 12 processos de usuário | Todos revezam; quem espera 10 quanta no nível 3 sobe para o 2. P11 (prio 1, chega no tick 4) passa na frente |
-| `teste4_memoria` | Limites de memória e LRU | P0 (TR, 9 frames) e P2 (usuário, 13 frames) rejeitados; P6 (TR) espera P1 liberar a área de TR; P5 com 3 frames tem 9 faltas contra 4 de P3/P4 com 6 frames |
-| `teste5_recursos` | Disputa de E/S | P1 só começa quando P0 libera o único scanner; P2 (3 impressoras) rejeitado; P5 (TR) recebe aviso |
-| `teste6_arquivos` | Sistema de arquivos | 13 operações: permissões, first-fit em buracos, nome repetido, processo inexistente e fragmentação externa (op. 9) |
-| `teste7_tempo_real` | Tempo real x usuário | P1 (TR) chega no tick 2 e toma a CPU de P0; P2 (TR) espera P1 terminar (FIFO) |
-| `teste8_estresse` | 60 processos aleatórios | Termina sem erro. Regerar: `python3 exemplos/generate_stress_test.py exemplos/teste8_estresse` |
-| `teste9_deadlock` | Pedidos cruzados de E/S | Ver abaixo |
-| `teste10_starvation_cpu` | Starvation na CPU | Ver abaixo |
-| `teste11_starvation_admissao` | Starvation na admissão | Ver abaixo — **limitação conhecida** |
+| `teste_tempo_real` | Tempo real x usuário | P1 (TR) chega no tick 2 e toma a CPU de P0; P2 (TR) espera P1 terminar (FIFO); só depois os processos de usuário voltam |
+| `teste_starvation_cpu` | Starvation na CPU (aging) | Ver abaixo |
+| `teste_starvation_admissao` | Starvation na admissão (reserva na fila global) | Ver abaixo |
+| `teste_estresse` | 60 processos e 40 operações de arquivo aleatórios (semente fixa 42) | Todos os 60 processos terminam (`return SIGINT`), sem erro |
+| `teste_deadlock` | — | **Pasta vazia**: sem os três `.txt`, o `run_tests.sh` pula essa pasta (SKIP) |
 
-### `teste9_deadlock`
+### `teste_tempo_real`
 
-P0 e P1 pedem **scanner + modem** (só existe 1 de cada), e os demais pedem combinações de impressoras e SATA, até o máximo do sistema (P5 pede tudo). Se cada processo pegasse um recurso de cada vez, P0 poderia ficar com o scanner e P1 com o modem, e os dois esperariam um pelo outro para sempre (**espera circular**).
+P0 é de usuário e começa sozinho. P1, de **tempo real**, chega no tick 2 e **toma a CPU nesse mesmo tick**, rodando até o fim (FIFO **sem preempção**). P2, também de tempo real, chega no tick 3 mas **espera P1 terminar**. Só depois os processos de usuário voltam: P3 (nível 1) roda antes de P0, que já tinha descido para o nível 3 pela realimentação.
 
-Como a admissão é **tudo ou nada**, ninguém segura recurso enquanto espera (quebra a condição de **posse e espera**). Resultado esperado: **todos terminam** (`return SIGINT` para P0 a P6), e no final todos os dispositivos estão livres de novo.
+### `teste_starvation_cpu`
 
-O teste automático `test_naive_incremental_allocation_deadlocks` faz o experimento de controle: com alocação incremental, duas threads com pedidos cruzados **ficam travadas**.
+P0 tem prioridade 3 e precisa de 3 instruções. Chega um processo novo de **prioridade 1 a cada tick** (60 no total), e ele sempre ganharia a CPU.
 
-### `teste10_starvation_cpu`
+Graças ao **aging** (`envelhecer()` em `filas.py`), P0 sobe de nível depois de esperar 10 quanta e roda nos ticks **20, 32 e 45**, terminando enquanto os outros ainda estão chegando. Sem aging, P0 só rodaria depois que os 60 processos acabassem; com um fluxo infinito, nunca rodaria. Isso é **starvation**.
 
-P0 tem prioridade 3 e precisa de 3 instruções. Chega um processo novo de **prioridade 1 a cada tick** (60 no total), e ele sempre ganha a CPU.
+### `teste_starvation_admissao`
 
-- **Com aging** (o normal): P0 sobe de nível depois de esperar e roda nos ticks **20, 32 e 45**, terminando enquanto os outros ainda estão chegando.
-- **Sem aging** (o teste automático desliga): P0 só roda depois que os 60 processos acabam. Com um fluxo infinito, ele nunca rodaria. Isso é **starvation**.
+P0 precisa dos **12 frames** de usuário. Processos pequenos (1 frame cada) chegam um por tick e se sobrepõem, então os 12 frames nunca ficam livres ao mesmo tempo, e a fila global deixaria os pequenos passarem na frente.
 
-### `teste11_starvation_admissao`
+Existe uma regra contra starvation na admissão (`ADMISSION_WAIT_LIMIT` e `_admitir_processos()` em `main.py`): depois de **10 ticks** na fila global, o processo ganha **reserva**. Ninguém atrás dele que dispute os mesmos recursos (mesma área de memória ou algum dispositivo de E/S em comum) é admitido antes dele, então os frames liberados vão se acumulando até ele caber. Resultado: P0 começa no tick **33** (sem a regra, seria só no tick 90, depois de todos).
 
-P0 precisa dos **12 frames** de usuário. Processos pequenos (1 frame cada) chegam um por tick e se sobrepõem, então os 12 frames nunca ficam livres ao mesmo tempo. A fila global deixa os pequenos passarem na frente.
+Processos que **não** disputam nada com o reservado continuam entrando normalmente. Por exemplo, um processo de tempo real usa a outra área de memória e não é bloqueado por uma reserva de usuário.
 
-Resultado atual: P0 só entra no tick **90**, depois que **todos** os outros terminam. Ele não trava porque a entrada é finita, mas com um fluxo infinito esperaria para sempre. O teste automático está marcado com `@expectedFailure`; quando a admissão ganhar uma regra contra starvation (ex.: reservar a vez de quem espera há muito tempo), basta remover essa marcação.
+### `teste_estresse`
+
+Entrada gerada pelo `generate_stress_test.py` com semente fixa (sempre os mesmos números). Serve para garantir que o sistema aguenta muitos processos misturados (tempo real, usuário, E/S, rejeições) sem travar ou dar erro. Para gerar de novo:
+
+```
+python3 exemplos/generate_stress_test.py exemplos/teste_estresse
+```
