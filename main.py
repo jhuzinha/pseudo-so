@@ -54,6 +54,7 @@ class Despachante:
     # ------------------------------------------------------------------
     def executar_processos(self):
         while self._ha_trabalho():
+            self._skip_idle_time()
             self._receber_chegadas()
             self._admitir_processos()
             self._selecionar_processo()
@@ -66,6 +67,14 @@ class Despachante:
     def _ha_trabalho(self) -> bool:
         return (bool(self.ainda_nao_chegaram) or not self.filas.vazias()
                 or self.em_execucao is not None)
+
+    def _skip_idle_time(self):
+        """CPU ociosa e filas vazias: avança o relógio direto até a próxima
+        chegada, em vez de contar tick a tick (uma chegada no tick 10^8
+        travaria o programa). Nada muda na saída: ninguém estava esperando."""
+        ocioso = self.filas.vazias() and self.em_execucao is None
+        if ocioso and self.ainda_nao_chegaram:
+            self.relogio = max(self.relogio, self.ainda_nao_chegaram[0].tempo_inicializacao)
 
     # ------------------------------------------------------------------
     # Chegada e admissão
@@ -90,6 +99,10 @@ class Despachante:
             processo.descartar_pedidos_recursos()
 
     def _motivo_rejeicao(self, processo) -> str:
+        if processo.prioridade_inicial < 0:
+            return f"prioridade {processo.prioridade_inicial} é negativa"
+        if processo.tempo_processador < 1:
+            return f"tempo de processador {processo.tempo_processador} (deve ser pelo menos 1)"
         capacidade = self.memoria.capacidade_area(processo.eh_tempo_real())
         if not 1 <= processo.max_frames <= capacidade:
             return f"pede {processo.max_frames} frames, mas sua área tem {capacidade}"

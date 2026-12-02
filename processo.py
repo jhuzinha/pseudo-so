@@ -41,10 +41,8 @@ class Processo:
     rejeitado: bool = False
 
     def __post_init__(self):
-        if self.prioridade_inicial < 0:
-            raise ValueError(f"processo {self.pid}: prioridade negativa")
-        if self.tempo_processador < 1:
-            raise ValueError(f"processo {self.pid}: tempo de processador deve ser >= 1")
+        # Valores inválidos (prioridade negativa, tempo < 1) não derrubam o
+        # programa: o despachante rejeita só este processo (main.py).
         # Usuário com prioridade acima de 3 vai para a fila de menor prioridade.
         self.prioridade = min(self.prioridade_inicial, PRIORIDADE_USUARIO_MAIS_BAIXA)
         self.tempo_restante = self.tempo_processador
