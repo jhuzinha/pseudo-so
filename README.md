@@ -62,3 +62,10 @@ Pastas sem os três `.txt` aparecem como `SKIP` e são ignoradas.
 | `arquivos.py` | Módulo de Arquivos: alocação contígua first-fit, permissões                              |
 | `execucao.py` | Threads dos processos sincronizadas por semáforos (passagem de bastão)                      |
 | `entrada.py`  | Leitura dos três arquivos de entrada                                                         |
+
+
+## Desenvolvido por
+
+- Geilson dos Santos Sá - 23/1006239  
+- Jhuliana Valeria S. Santos - 19/0030526
+- Laíssa Beatriz S. da Silva - 22/2032982
