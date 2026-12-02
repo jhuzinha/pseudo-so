@@ -8,9 +8,14 @@ from processo import Processo
 CAMPOS_POR_PROCESSO = 8
 
 
+COMMENT_PREFIX = "#"
+
+
 def _linhas_uteis(caminho: str) -> List[str]:
+    """Linhas com conteúdo, sem as em branco e sem os comentários (# no início)."""
     with open(caminho, encoding="utf-8") as arquivo:
-        return [linha.strip() for linha in arquivo if linha.strip()]
+        linhas = (linha.strip() for linha in arquivo)
+        return [linha for linha in linhas if linha and not linha.startswith(COMMENT_PREFIX)]
 
 
 def _campos(linha: str) -> List[str]:

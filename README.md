@@ -33,22 +33,24 @@ Rodar um teste específico (na raiz do projeto):
 ./dispatcher exemplos/teste_estresse/processes.txt exemplos/teste_estresse/files.txt exemplos/teste_estresse/string.txt
 ```
 
-| Pasta | O que testa |
-|---|---|
-| `exemplos/` (raiz) | Exemplo do enunciado (P0 = 7 e P1 = 15 faltas de página) |
-| `teste_tempo_real` | Tempo real interrompe o usuário e roda até o fim (FIFO sem preempção) |
-| `teste_starvation_cpu` | Aging: processo de prioridade 3 roda mesmo com chegadas de prioridade 1 a cada tick |
+| Pasta                         | O que testa                                                                            |
+| ----------------------------- | -------------------------------------------------------------------------------------- |
+| `exemplos/` (raiz)          | Exemplo do enunciado (P0 = 7 e P1 = 15 faltas de página)                              |
+| `teste_tempo_real`          | Tempo real interrompe o usuário e roda até o fim (FIFO sem preempção)              |
+| `teste_starvation_cpu`      | Aging: processo de prioridade 3 roda mesmo com chegadas de prioridade 1 a cada tick    |
 | `teste_starvation_admissao` | Reserva na fila global: processo que pede os 12 frames não fica esperando para sempre |
-| `teste_estresse` | 60 processos aleatórios terminam sem erro |
+| `teste_estresse`            | 60 processos aleatórios terminam sem erro                                             |
 
 Rodar todos de uma vez:
 
-| Comando | O que faz |
-|---|---|
-| `./run_tests.sh --check` | Roda todas as pastas e compara com o `expected_output.txt` (PASS / FAIL). **Use depois de mexer no código.** |
-| `./run_tests.sh` | Roda todas as pastas e **regrava** o `expected_output.txt`. Use só quando a mudança na saída for intencional. |
+| Comando                    | O que faz                                                                                                                                                                                    |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `./run_tests.sh --check` | Roda todas as pastas e compara com o `expected_output.txt` (PASS / FAIL). **Use depois de mexer no código.**                                                                        |
+| `./run_tests.sh`         | Roda todas as pastas e grava a saída como `expected_output.txt` (use só quando a mudança na saída for intencional). |
 
 Pastas sem os três `.txt` aparecem como `SKIP` e são ignoradas.
+
+**O que olhar em cada teste:** veja [exemplos/GUIA_TESTES.md](exemplos/GUIA_TESTES.md), com um resumo de cada teste e as linhas da saída em que focar.
 
 ## Módulos
 
