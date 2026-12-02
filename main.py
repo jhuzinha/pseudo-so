@@ -207,6 +207,8 @@ class Despachante:
         processo = self.processos.get(operacao.pid)
         if processo is None:
             return False, f"O processo {operacao.pid} não existe."
+        if processo.rejeitado:
+            return False, f"O processo {operacao.pid} foi rejeitado e não executou."
         if operacao.codigo == CODIGO_CRIAR:
             return sistema.criar(processo.pid, operacao.nome, operacao.blocos)
         if operacao.codigo == CODIGO_DELETAR:
