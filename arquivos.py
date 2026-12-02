@@ -15,7 +15,7 @@ from typing import List, Optional, Tuple
 
 CODIGO_CRIAR = 0
 CODIGO_DELETAR = 1
-BLOCO_LIVRE = "0"
+BLOCO_LIVRE = "0"  # pela especificação, o bloco livre é representado pelo caractere "0"
 
 
 @dataclass
@@ -34,6 +34,7 @@ class Arquivo:
     dono: Optional[int]
 
     def blocos(self) -> range:
+        """Alocação contígua: os blocos ocupados vão de início até início + tamanho - 1."""
         return range(self.inicio, self.inicio + self.tamanho)
 
 
